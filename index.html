@@ -113,7 +113,7 @@
                     <i data-lucide="sparkles" class="w-4 h-4"></i>
                 </div>
                 <p class="text-sm text-indigo-950">
-                    <span class="font-semibold">Starter examples loaded:</span> Try adjusting Home/Office stock to <span class="font-mono font-bold text-rose-600">0</span> to see High Priority Restock alerts, or lower priority on items you won't rebuy.
+                    <span class="font-semibold">Starter examples loaded:</span> Try adjusting Home/Office stock to <span class="font-mono font-bold text-rose-600">1 or less</span> to see High Priority Restock alerts, or lower priority on items you won't rebuy.
                 </p>
             </div>
             <button onclick="clearSampleItems()" class="px-3.5 py-1.5 text-xs font-semibold text-indigo-700 bg-white border border-indigo-200 rounded-xl hover:bg-indigo-100 transition shrink-0">
@@ -632,7 +632,7 @@
             container.innerHTML = categories.map(cat => {
                 const count = products.filter(item => {
                     const total = (Number(item.homeQty) || 0) + (Number(item.officeQty) || 0);
-                    return item.category === cat && total === 0 && !item.lowerPriority;
+                    return item.category === cat && total <= 1 && !item.lowerPriority;
                 }).length;
 
                 const meta = getCategoryMeta(cat);
@@ -653,7 +653,7 @@
                             <p class="${countClass}">${count}</p>
                             <span class="text-xs font-semibold text-rose-600">restock needed</span>
                         </div>
-                        <p class="text-[11px] sm:text-xs text-slate-500 mt-1">Out of stock & active</p>
+                        <p class="text-[11px] sm:text-xs text-slate-500 mt-1">Stock ≤ 1 & active</p>
                     </div>
                 `;
             }).join('');
@@ -725,7 +725,7 @@
                 }
 
                 // High Priority Restock filter
-                if (filters.restockOnly && !(total === 0 && !item.lowerPriority)) {
+                if (filters.restockOnly && !(total <= 1 && !item.lowerPriority)) {
                     return false;
                 }
 
@@ -744,14 +744,14 @@
             const activeItems = filtered.filter(p => !p.lowerPriority);
             const lowerItems = filtered.filter(p => p.lowerPriority);
 
-            // Sort Active Items: Zero-stock FIRST, then lowest stock, then alphabetical
+            // Sort Active Items: High priority restock (total <= 1) FIRST, then lowest stock, then alphabetical
             activeItems.sort((a, b) => {
                 const totA = (a.homeQty || 0) + (a.officeQty || 0);
                 const totB = (b.homeQty || 0) + (b.officeQty || 0);
 
-                const isZeroA = totA === 0 ? 0 : 1;
-                const isZeroB = totB === 0 ? 0 : 1;
-                if (isZeroA !== isZeroB) return isZeroA - isZeroB;
+                const isUrgentA = totA <= 1 ? 0 : 1;
+                const isUrgentB = totB <= 1 ? 0 : 1;
+                if (isUrgentA !== isUrgentB) return isUrgentA - isUrgentB;
 
                 if (totA !== totB) return totA - totB;
                 return a.name.localeCompare(b.name);
@@ -794,8 +794,7 @@
             const homeQty = Number(item.homeQty) || 0;
             const officeQty = Number(item.officeQty) || 0;
             const totalQty = homeQty + officeQty;
-            const isOut = totalQty === 0;
-            const isHighPriorityRestock = isOut && !item.lowerPriority;
+            const isHighPriorityRestock = totalQty <= 1 && !item.lowerPriority;
             const isLowered = Boolean(item.lowerPriority);
 
             const meta = getCategoryMeta(item.category);
@@ -932,9 +931,9 @@
             saveToStorage();
             renderAll();
 
-            // Notify user when an active item hits 0 and becomes High Priority Restock
-            if (prevTotal > 0 && newTotal === 0 && !item.lowerPriority) {
-                showToast(`"${item.name}" hit 0 stock — marked High Priority Restock!`, 'alert');
+            // Notify user when an active item drops to 1 or below and becomes High Priority Restock
+            if (prevTotal > 1 && newTotal <= 1 && !item.lowerPriority) {
+                showToast(`"${item.name}" dropped to ${newTotal} — marked High Priority Restock!`, 'alert');
             }
         }
 
