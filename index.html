@@ -64,6 +64,13 @@
 
             <!-- Header Actions -->
             <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Cloud Sync Button -->
+                <button onclick="openSyncModal()" type="button" id="header-sync-btn" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                    <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
+                    <i data-lucide="cloud" class="w-4 h-4 text-slate-500"></i>
+                    <span class="hidden sm:inline" id="header-sync-label">Sync</span>
+                </button>
+
                 <!-- Manage Categories Button -->
                 <button onclick="openCategoriesModal()" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
                     <i data-lucide="tags" class="w-4 h-4 text-slate-500"></i>
@@ -400,6 +407,87 @@
         </div>
     </div>
 
+    <!-- GitHub Gist Cloud Sync Modal -->
+    <div id="sync-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="sync-modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity" onclick="closeSyncModal()"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+                <!-- Header -->
+                <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                            <i data-lucide="cloud" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 id="sync-modal-title" class="text-base font-bold text-slate-900">GitHub Gist Cloud Sync</h3>
+                            <p class="text-[11px] text-slate-500">Sync changes automatically between Computer & Phone</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeSyncModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Body -->
+                <form onsubmit="saveSyncSettings(event)" class="p-6 space-y-4">
+                    <!-- Quick Setup Guide -->
+                    <div class="bg-indigo-50/80 border border-indigo-200/80 rounded-xl p-3.5 text-xs text-indigo-950 space-y-1.5">
+                        <p class="font-semibold flex items-center gap-1.5">
+                            <i data-lucide="info" class="w-3.5 h-3.5 text-indigo-600"></i>
+                            How to link your devices (1-time setup):
+                        </p>
+                        <ol class="list-decimal list-inside space-y-1 text-indigo-900/90">
+                            <li>On GitHub, go to <strong>Settings → Developer settings → Personal access tokens → Tokens (classic)</strong>.</li>
+                            <li>Click <strong>Generate new token (classic)</strong>, tick only the <strong><code>gist</code></strong> checkbox, and copy the token.</li>
+                            <li>Paste it below on your computer and click <strong>Connect & Sync</strong>. A private Gist ID will be created automatically.</li>
+                            <li>On your phone, enter the <strong>same Token + Gist ID</strong> to stay in sync!</li>
+                        </ol>
+                    </div>
+
+                    <!-- GitHub Token -->
+                    <div>
+                        <label for="sync-token-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">GitHub Personal Access Token (gist scope) *</label>
+                        <input type="password" id="sync-token-input" required placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition font-mono">
+                    </div>
+
+                    <!-- Gist ID -->
+                    <div>
+                        <label for="sync-gist-id-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Private Gist ID <span class="normal-case font-normal text-slate-400">(Leave blank on 1st device to auto-create)</span></label>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="sync-gist-id-input" placeholder="Auto-generated after first sync..." class="flex-1 px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition font-mono">
+                            <button type="button" onclick="copyGistId()" title="Copy Gist ID for your phone" class="px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl border border-slate-200 transition shrink-0">
+                                Copy ID
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Last Synced Status -->
+                    <div id="sync-meta-box" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+                        <span class="text-slate-600" id="sync-last-updated-text">Connected</span>
+                        <button type="button" onclick="pullFromGist(true)" class="font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Pull Latest Now
+                        </button>
+                    </div>
+
+                    <!-- Footer Actions -->
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                        <button type="button" id="disconnect-sync-btn" onclick="disconnectSync()" class="hidden px-3.5 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-xl transition">
+                            Disconnect
+                        </button>
+                        <div class="flex items-center gap-2 ml-auto">
+                            <button type="button" onclick="closeSyncModal()" class="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition">
+                                Cancel
+                            </button>
+                            <button type="submit" id="save-sync-btn" class="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 shadow-sm transition">
+                                Connect & Sync
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification Banner -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -408,6 +496,8 @@
         // Storage Keys
         const STORAGE_KEY = 'dailystock_personal_inventory_v2';
         const CATEGORIES_STORAGE_KEY = 'dailystock_personal_categories_v2';
+        const SYNC_CONFIG_KEY = 'dailystock_github_gist_sync_v1';
+        const GIST_FILENAME = 'dailystock-inventory.json';
 
         // Reusable Custom SVG for Sanitary Pad ("Period Pads")
         const SANITARY_PAD_SVG = `<svg class="w-4 h-4 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5C9 2.67 10.34 2 12 2s3 .67 3 1.5v4.2l2.3 1.4c.45.28.7.77.7 1.3v3.2c0 .53-.25 1.02-.7 1.3L15 16.3v4.2c0 .83-1.34 1.5-3 1.5s-3-.67-3-1.5v-4.2l-2.3-1.4A1.52 1.52 0 0 1 6 13.6v-3.2c0-.53.25-1.02.7-1.3L9 7.7V3.5Z"/><rect x="10.2" y="6.5" width="3.6" height="11" rx="1.8" stroke-dasharray="2 1.5"/></svg>`;
@@ -556,62 +646,328 @@
         let lowerPriorityCollapsed = false;
         let pendingConfirmCallback = null;
         let draggedCategoryIndex = null;
+        let syncConfig = { token: '', gistId: '', lastSyncedAt: null };
+        let syncDebounceTimer = null;
+        let isSyncing = false;
 
         // Initialize App on Window Load
-        window.onload = function () {
+        window.onload = async function () {
+            loadSyncConfig();
             loadFromStorage();
             renderAll();
+            updateSyncUI('idle');
             setupGlobalListeners();
+
+            // Automatically pull latest data from GitHub Gist when opening or returning to the tab
+            if (syncConfig.token && syncConfig.gistId) {
+                await pullFromGist(false);
+            }
         };
 
         // Load categories and products from localStorage (migrating v1 if present)
         function loadFromStorage() {
             try {
-                // Load Categories
                 const rawCats = localStorage.getItem(CATEGORIES_STORAGE_KEY);
                 if (rawCats) {
                     const parsedCats = JSON.parse(rawCats);
-                    if (Array.isArray(parsedCats) && parsedCats.length > 0) {
-                        categories = parsedCats;
-                    } else {
-                        categories = [...DEFAULT_CATEGORIES];
-                    }
+                    categories = Array.isArray(parsedCats) && parsedCats.length > 0
+                        ? parsedCats
+                        : [...DEFAULT_CATEGORIES];
                 } else {
                     categories = [...DEFAULT_CATEGORIES];
                 }
 
-                // Load Products (check v2 first, migrate v1 if found)
-                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('dailystock_personal_inventory_v1');
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) {
-                        products = parsed.map(item => ({
+                const rawItems = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('dailystock_personal_inventory_v1');
+                if (rawItems) {
+                    const parsedItems = JSON.parse(rawItems);
+                    if (Array.isArray(parsedItems)) {
+                        products = parsedItems.map(item => ({
                             ...item,
                             category: item.category === 'M gun' ? 'Period Pads' : item.category
                         }));
-                        saveToStorage();
-                        return;
+                    } else {
+                        products = [...SAMPLE_PRODUCTS];
                     }
+                } else {
+                    products = [...SAMPLE_PRODUCTS];
+                    saveToStorage(true);
                 }
-
-                // First visit: populate sample items
-                products = JSON.parse(JSON.stringify(SAMPLE_PRODUCTS));
-                saveToStorage();
             } catch (err) {
-                console.error('Failed to load inventory from storage:', err);
+                console.error('Failed to load inventory:', err);
                 categories = [...DEFAULT_CATEGORIES];
-                products = JSON.parse(JSON.stringify(SAMPLE_PRODUCTS));
+                products = [...SAMPLE_PRODUCTS];
             }
         }
 
-        // Save current state to localStorage
-        function saveToStorage() {
+        // Save current state to localStorage & trigger background Cloud Sync if connected
+        function saveToStorage(skipCloudPush = false) {
             try {
                 localStorage.setItem(CATEGORIES_STORAGE_KEY, JSON.stringify(categories));
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
             } catch (err) {
                 console.error('Failed to save inventory:', err);
                 showToast('Warning: Could not save to browser storage.', 'error');
+            }
+
+            if (!skipCloudPush && syncConfig.token && syncConfig.gistId) {
+                schedulePushToGist();
+            }
+        }
+
+        // ==========================================
+        // GitHub Gist Cloud Sync Functions
+        // ==========================================
+        function loadSyncConfig() {
+            try {
+                const raw = localStorage.getItem(SYNC_CONFIG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    syncConfig = {
+                        token: parsed.token || '',
+                        gistId: parsed.gistId || '',
+                        lastSyncedAt: parsed.lastSyncedAt || null
+                    };
+                }
+            } catch (err) {
+                console.error('Failed to load sync config:', err);
+            }
+        }
+
+        function saveSyncConfigToStorage() {
+            localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+        }
+
+        function updateSyncUI(state) {
+            const dot = document.getElementById('sync-status-dot');
+            const label = document.getElementById('header-sync-label');
+            if (!dot || !label) return;
+
+            if (!syncConfig.token || !syncConfig.gistId) {
+                dot.className = 'w-2 h-2 rounded-full bg-slate-300';
+                label.textContent = 'Sync';
+                return;
+            }
+
+            if (state === 'syncing') {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+                label.textContent = 'Syncing...';
+            } else if (state === 'error') {
+                dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+                label.textContent = 'Sync Error';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                label.textContent = 'Synced';
+            }
+        }
+
+        function openSyncModal() {
+            document.getElementById('sync-token-input').value = syncConfig.token || '';
+            document.getElementById('sync-gist-id-input').value = syncConfig.gistId || '';
+
+            const metaBox = document.getElementById('sync-meta-box');
+            const disconnectBtn = document.getElementById('disconnect-sync-btn');
+            const lastText = document.getElementById('sync-last-updated-text');
+
+            if (syncConfig.token && syncConfig.gistId) {
+                metaBox.classList.remove('hidden');
+                disconnectBtn.classList.remove('hidden');
+                lastText.textContent = syncConfig.lastSyncedAt
+                    ? `Last synced: ${new Date(syncConfig.lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+                    : 'Connected to GitHub Gist';
+            } else {
+                metaBox.classList.add('hidden');
+                disconnectBtn.classList.add('hidden');
+            }
+
+            document.getElementById('sync-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeSyncModal() {
+            document.getElementById('sync-modal').classList.add('hidden');
+        }
+
+        function copyGistId() {
+            const input = document.getElementById('sync-gist-id-input');
+            if (!input.value.trim()) {
+                showToast('No Gist ID yet — click Connect & Sync first.', 'alert');
+                return;
+            }
+            input.select();
+            document.execCommand('copy');
+            showToast('Gist ID copied! Paste this on your phone.', 'success');
+        }
+
+        async function saveSyncSettings(event) {
+            event.preventDefault();
+            const token = document.getElementById('sync-token-input').value.trim();
+            const gistId = document.getElementById('sync-gist-id-input').value.trim();
+            if (!token) return;
+
+            const btn = document.getElementById('save-sync-btn');
+            btn.disabled = true;
+            btn.textContent = 'Connecting...';
+
+            try {
+                if (gistId) {
+                    // Existing Gist provided (e.g. connecting phone to computer's Gist)
+                    syncConfig.token = token;
+                    syncConfig.gistId = gistId;
+                    saveSyncConfigToStorage();
+                    await pullFromGist(true);
+                    closeSyncModal();
+                } else {
+                    // Create a brand new private Gist with current inventory
+                    const payload = {
+                        app: 'DailyStock Personal Inventory',
+                        updatedAt: Date.now(),
+                        categories: categories,
+                        items: products
+                    };
+
+                    const res = await fetch('https://api.github.com/gists', {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `token ${token}`,
+                            'Accept': 'application/vnd.github+json',
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            description: 'DailyStock Home & Office Inventory Cloud Sync',
+                            public: false,
+                            files: {
+                                [GIST_FILENAME]: {
+                                    content: JSON.stringify(payload, null, 2)
+                                }
+                            }
+                        })
+                    });
+
+                    if (!res.ok) {
+                        throw new Error('Invalid GitHub token or missing gist permission.');
+                    }
+
+                    const data = await res.json();
+                    syncConfig.token = token;
+                    syncConfig.gistId = data.id;
+                    syncConfig.lastSyncedAt = Date.now();
+                    saveSyncConfigToStorage();
+                    document.getElementById('sync-gist-id-input').value = data.id;
+                    updateSyncUI('idle');
+                    openSyncModal();
+                    showToast('Private Gist created! Copy the Gist ID to link your phone.', 'success');
+                }
+            } catch (err) {
+                console.error(err);
+                updateSyncUI('error');
+                showToast(err.message || 'Failed to connect to GitHub Gist.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Connect & Sync';
+            }
+        }
+
+        function disconnectSync() {
+            syncConfig = { token: '', gistId: '', lastSyncedAt: null };
+            localStorage.removeItem(SYNC_CONFIG_KEY);
+            updateSyncUI('idle');
+            closeSyncModal();
+            showToast('Cloud sync disconnected (local data kept).', 'info');
+        }
+
+        function schedulePushToGist() {
+            clearTimeout(syncDebounceTimer);
+            updateSyncUI('syncing');
+            syncDebounceTimer = setTimeout(() => {
+                pushToGist();
+            }, 600);
+        }
+
+        async function pushToGist() {
+            if (!syncConfig.token || !syncConfig.gistId) return;
+            isSyncing = true;
+            updateSyncUI('syncing');
+
+            try {
+                const payload = {
+                    app: 'DailyStock Personal Inventory',
+                    updatedAt: Date.now(),
+                    categories: categories,
+                    items: products
+                };
+
+                const res = await fetch(`https://api.github.com/gists/${syncConfig.gistId}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Authorization': `token ${syncConfig.token}`,
+                        'Accept': 'application/vnd.github+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        files: {
+                            [GIST_FILENAME]: {
+                                content: JSON.stringify(payload, null, 2)
+                            }
+                        }
+                    })
+                });
+
+                if (!res.ok) throw new Error('Cloud push failed');
+
+                syncConfig.lastSyncedAt = Date.now();
+                saveSyncConfigToStorage();
+                updateSyncUI('idle');
+            } catch (err) {
+                console.error('Push to Gist failed:', err);
+                updateSyncUI('error');
+            } finally {
+                isSyncing = false;
+            }
+        }
+
+        async function pullFromGist(notifyUser = false) {
+            if (!syncConfig.token || !syncConfig.gistId || isSyncing) return;
+            isSyncing = true;
+            updateSyncUI('syncing');
+
+            try {
+                const res = await fetch(`https://api.github.com/gists/${syncConfig.gistId}?t=${Date.now()}`, {
+                    headers: {
+                        'Authorization': `token ${syncConfig.token}`,
+                        'Accept': 'application/vnd.github+json'
+                    }
+                });
+
+                if (!res.ok) throw new Error('Could not fetch Gist data');
+
+                const gist = await res.json();
+                const fileObj = gist.files && gist.files[GIST_FILENAME];
+                if (fileObj && fileObj.content) {
+                    const parsed = JSON.parse(fileObj.content);
+                    if (Array.isArray(parsed.categories) && parsed.categories.length > 0) {
+                        categories = parsed.categories;
+                    }
+                    if (Array.isArray(parsed.items)) {
+                        products = parsed.items;
+                    }
+                    saveToStorage(true);
+                    renderAll();
+                }
+
+                syncConfig.lastSyncedAt = Date.now();
+                saveSyncConfigToStorage();
+                updateSyncUI('idle');
+                if (notifyUser) {
+                    showToast('Synced latest inventory from cloud!', 'success');
+                }
+            } catch (err) {
+                console.error('Pull from Gist failed:', err);
+                updateSyncUI('error');
+                if (notifyUser) {
+                    showToast('Sync failed. Check your Token & Gist ID.', 'error');
+                }
+            } finally {
+                isSyncing = false;
             }
         }
 
@@ -1494,7 +1850,15 @@
                     closeProductModal();
                     closeConfirmModal();
                     closeCategoriesModal();
+                    closeSyncModal();
                     document.getElementById('backup-menu').classList.add('hidden');
+                }
+            });
+
+            // Auto-pull latest updates whenever you switch back to the tab/app on phone or PC
+            document.addEventListener('visibilitychange', function () {
+                if (document.visibilityState === 'visible' && syncConfig.token && syncConfig.gistId) {
+                    pullFromGist(false);
                 }
             });
         }
