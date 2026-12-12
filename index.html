@@ -47,66 +47,112 @@
 
     <!-- Top Navigation Bar -->
     <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
             <!-- Brand Identity -->
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm shrink-0">
                     <i data-lucide="layers" class="w-5 h-5 text-indigo-400"></i>
                 </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-lg font-bold text-slate-900 tracking-tight leading-none">DailyStock</h1>
-                        <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Personal</span>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-none truncate">DailyStock</h1>
+                        <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Personal</span>
                     </div>
                     <p class="text-xs text-slate-500 mt-0.5 hidden sm:block">Home & Office Stock Tracker</p>
                 </div>
             </div>
 
             <!-- Header Actions -->
-            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
-                <!-- Cloud Sync Button -->
-                <button onclick="openSyncModal()" type="button" id="header-sync-btn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
-                    <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
-                    <i data-lucide="cloud" class="w-4 h-4 text-slate-500"></i>
-                    <span class="hidden sm:inline" id="header-sync-label">Sync</span>
-                </button>
-
-                <!-- Manage Categories Button -->
-                <button onclick="openCategoriesModal()" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
-                    <i data-lucide="tags" class="w-4 h-4 text-slate-500"></i>
-                    <span class="hidden sm:inline">Categories</span>
-                </button>
-
-                <!-- Local Backup Dropdown -->
-                <div class="relative" id="backup-dropdown-wrapper">
-                    <button id="backup-btn" type="button" onclick="toggleBackupMenu()" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
-                        <i data-lucide="hard-drive-download" class="w-4 h-4 text-slate-500"></i>
-                        <span class="hidden md:inline">Backup</span>
-                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <!-- Desktop Secondary Actions (Hidden on Mobile, moved into Hamburger Drawer) -->
+                <div class="hidden md:flex items-center gap-2.5">
+                    <!-- Cloud Sync Button -->
+                    <button onclick="openSyncModal()" type="button" id="header-sync-btn" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                        <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
+                        <i data-lucide="cloud" class="w-4 h-4 text-slate-500"></i>
+                        <span id="header-sync-label">Sync</span>
                     </button>
-                    <div id="backup-menu" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-40">
-                        <div class="px-3.5 py-2 border-b border-slate-100">
-                            <p class="text-xs font-semibold text-slate-800">100% Private Local Data</p>
-                            <p class="text-[11px] text-slate-500">Stored only in this browser</p>
+
+                    <!-- Manage Categories Button -->
+                    <button onclick="openCategoriesModal()" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                        <i data-lucide="tags" class="w-4 h-4 text-slate-500"></i>
+                        <span>Categories</span>
+                    </button>
+
+                    <!-- Local Backup Dropdown -->
+                    <div class="relative" id="backup-dropdown-wrapper">
+                        <button id="backup-btn" type="button" onclick="toggleBackupMenu()" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                            <i data-lucide="hard-drive-download" class="w-4 h-4 text-slate-500"></i>
+                            <span>Backup</span>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+                        </button>
+                        <div id="backup-menu" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-40">
+                            <div class="px-3.5 py-2 border-b border-slate-100">
+                                <p class="text-xs font-semibold text-slate-800">100% Private Local Data</p>
+                                <p class="text-[11px] text-slate-500">Stored only in this browser</p>
+                            </div>
+                            <button type="button" onclick="exportDataJSON()" class="w-full px-3.5 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 transition">
+                                <i data-lucide="download" class="w-4 h-4 text-indigo-600"></i>
+                                <span>Export JSON Backup</span>
+                            </button>
+                            <button type="button" onclick="triggerImportJSON()" class="w-full px-3.5 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 transition">
+                                <i data-lucide="upload" class="w-4 h-4 text-emerald-600"></i>
+                                <span>Restore from JSON</span>
+                            </button>
                         </div>
-                        <button onclick="exportDataJSON()" class="w-full px-3.5 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 transition">
-                            <i data-lucide="download" class="w-4 h-4 text-indigo-600"></i>
-                            <span>Export JSON Backup</span>
-                        </button>
-                        <button onclick="triggerImportJSON()" class="w-full px-3.5 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 transition">
-                            <i data-lucide="upload" class="w-4 h-4 text-emerald-600"></i>
-                            <span>Restore from JSON</span>
-                        </button>
-                        <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importDataJSON(event)">
                     </div>
                 </div>
 
-                <!-- Add Product Button -->
+                <!-- Hidden File Input for JSON Import (Shared by Desktop & Mobile Menu) -->
+                <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importDataJSON(event)">
+
+                <!-- Add Product Button (Always Visible) -->
                 <button onclick="openProductModal()" type="button" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition">
                     <i data-lucide="plus" class="w-4 h-4"></i>
-                    <span class="hidden xs:inline sm:inline">Add</span>
+                    <span>Add</span>
                     <span class="hidden sm:inline">Product</span>
                 </button>
+
+                <!-- Mobile Hamburger Menu Button -->
+                <div class="relative md:hidden" id="mobile-menu-wrapper">
+                    <button type="button" onclick="toggleMobileMenu()" aria-label="Open menu" class="relative inline-flex items-center justify-center w-9 h-9 text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                        <i data-lucide="menu" id="mobile-menu-icon" class="w-5 h-5"></i>
+                        <span id="mobile-sync-status-dot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-slate-300 ring-2 ring-white"></span>
+                    </button>
+
+                    <!-- Mobile Dropdown Menu -->
+                    <div id="mobile-menu-dropdown" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-slate-200 py-2 z-50">
+                        <!-- Cloud Sync Item -->
+                        <button type="button" onclick="closeMobileMenu(); openSyncModal();" class="w-full px-4 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-50 flex items-center justify-between transition">
+                            <span class="flex items-center gap-2.5">
+                                <i data-lucide="cloud" class="w-4 h-4 text-indigo-600"></i>
+                                <span>Cloud Sync</span>
+                            </span>
+                            <span id="mobile-menu-sync-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Off</span>
+                        </button>
+
+                        <!-- Manage Categories Item -->
+                        <button type="button" onclick="closeMobileMenu(); openCategoriesModal();" class="w-full px-4 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 transition">
+                            <i data-lucide="tags" class="w-4 h-4 text-slate-500"></i>
+                            <span>Manage Categories</span>
+                        </button>
+
+                        <div class="my-1.5 border-t border-slate-100"></div>
+                        <p class="px-4 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Local Backup</p>
+
+                        <!-- Export JSON -->
+                        <button type="button" onclick="closeMobileMenu(); exportDataJSON();" class="w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 transition">
+                            <i data-lucide="download" class="w-4 h-4 text-indigo-600"></i>
+                            <span>Export JSON Backup</span>
+                        </button>
+
+                        <!-- Restore JSON -->
+                        <button type="button" onclick="closeMobileMenu(); triggerImportJSON();" class="w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 transition">
+                            <i data-lucide="upload" class="w-4 h-4 text-emerald-600"></i>
+                            <span>Restore from JSON</span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
@@ -124,7 +170,7 @@
                     <span class="font-semibold">Starter examples loaded:</span> Try adjusting Home/Office stock to <span class="font-mono font-bold text-rose-600">1 or less</span> to see High Priority Restock alerts, or lower priority on items you won't rebuy.
                 </p>
             </div>
-            <button onclick="clearSampleItems()" class="px-3.5 py-1.5 text-xs font-semibold text-indigo-700 bg-white border border-indigo-200 rounded-xl hover:bg-indigo-100 transition shrink-0">
+            <button type="button" onclick="clearSampleItems()" class="px-3.5 py-1.5 text-xs font-semibold text-indigo-700 bg-white border border-indigo-200 rounded-xl hover:bg-indigo-100 transition shrink-0">
                 Clear Sample Items
             </button>
         </div>
@@ -141,7 +187,7 @@
                 <div class="relative flex-1">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                     <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Search by product name, brand, or notes..." class="w-full pl-10 pr-9 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition">
-                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                    <button type="button" id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -200,10 +246,10 @@
                 <h3 class="text-base font-semibold text-slate-900">No products found</h3>
                 <p id="empty-state-msg" class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Try adjusting your filters or add a new daily product to start tracking your Home & Office stock.</p>
                 <div class="mt-5 flex items-center justify-center gap-3">
-                    <button onclick="resetAllFilters()" class="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 rounded-xl hover:bg-slate-200 transition">
+                    <button type="button" onclick="resetAllFilters()" class="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 rounded-xl hover:bg-slate-200 transition">
                         Reset Filters
                     </button>
-                    <button onclick="openProductModal()" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 transition">
+                    <button type="button" onclick="openProductModal()" class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 transition">
                         + Add Product
                     </button>
                 </div>
@@ -553,7 +599,6 @@
             if (KNOWN_CATEGORY_META[catName]) {
                 return KNOWN_CATEGORY_META[catName];
             }
-            // Match period pad icon if user renames "Period Pads" slightly
             const lower = catName.toLowerCase();
             if (lower.includes('pad') || lower.includes('period') || lower.includes('m gun')) {
                 return {
@@ -576,7 +621,7 @@
             };
         }
 
-        // Starter Sample Data demonstrating all 4 categories, dual locations, and 0-stock alert
+        // Starter Sample Data demonstrating all 4 categories, dual locations, and <= 1 stock alert
         const SAMPLE_PRODUCTS = [
             {
                 id: 'sample-1',
@@ -741,23 +786,44 @@
         function updateSyncUI(state) {
             const dot = document.getElementById('sync-status-dot');
             const label = document.getElementById('header-sync-label');
-            if (!dot || !label) return;
+            const mobileDot = document.getElementById('mobile-sync-status-dot');
+            const mobileBadge = document.getElementById('mobile-menu-sync-badge');
 
             if (!syncConfig.token || !syncConfig.gistId) {
-                dot.className = 'w-2 h-2 rounded-full bg-slate-300';
-                label.textContent = 'Sync';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-300';
+                if (label) label.textContent = 'Sync';
+                if (mobileDot) mobileDot.className = 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-slate-300 ring-2 ring-white';
+                if (mobileBadge) {
+                    mobileBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
+                    mobileBadge.textContent = 'Off';
+                }
                 return;
             }
 
             if (state === 'syncing') {
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
-                label.textContent = 'Syncing...';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+                if (label) label.textContent = 'Syncing...';
+                if (mobileDot) mobileDot.className = 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse ring-2 ring-white';
+                if (mobileBadge) {
+                    mobileBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700';
+                    mobileBadge.textContent = 'Syncing...';
+                }
             } else if (state === 'error') {
-                dot.className = 'w-2 h-2 rounded-full bg-rose-500';
-                label.textContent = 'Sync Error';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+                if (label) label.textContent = 'Sync Error';
+                if (mobileDot) mobileDot.className = 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white';
+                if (mobileBadge) {
+                    mobileBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700';
+                    mobileBadge.textContent = 'Error';
+                }
             } else {
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-                label.textContent = 'Synced';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                if (label) label.textContent = 'Synced';
+                if (mobileDot) mobileDot.className = 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white';
+                if (mobileBadge) {
+                    mobileBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700';
+                    mobileBadge.textContent = 'Synced';
+                }
             }
         }
 
@@ -767,14 +833,17 @@
 
             const metaBox = document.getElementById('sync-meta-box');
             const disconnectBtn = document.getElementById('disconnect-sync-btn');
-            const lastText = document.getElementById('sync-last-updated-text');
+            const statusText = document.getElementById('sync-last-updated-text');
 
             if (syncConfig.token && syncConfig.gistId) {
                 metaBox.classList.remove('hidden');
                 disconnectBtn.classList.remove('hidden');
-                lastText.textContent = syncConfig.lastSyncedAt
-                    ? `Last synced: ${new Date(syncConfig.lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
-                    : 'Connected to GitHub Gist';
+                if (syncConfig.lastSyncedAt) {
+                    const timeStr = new Date(syncConfig.lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    statusText.textContent = `Connected • Last synced at ${timeStr}`;
+                } else {
+                    statusText.textContent = 'Connected to GitHub Gist';
+                }
             } else {
                 metaBox.classList.add('hidden');
                 disconnectBtn.classList.add('hidden');
@@ -790,81 +859,100 @@
 
         function copyGistId() {
             const input = document.getElementById('sync-gist-id-input');
-            if (!input.value.trim()) {
-                showToast('No Gist ID yet — click Connect & Sync first.', 'alert');
+            const val = input.value.trim();
+            if (!val) {
+                showToast('No Gist ID yet — click "Connect & Sync" first to generate one.', 'info');
                 return;
             }
-            input.select();
-            document.execCommand('copy');
-            showToast('Gist ID copied! Paste this on your phone.', 'success');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(val).then(() => {
+                    showToast('Gist ID copied! Paste this on your phone.', 'success');
+                }).catch(() => {
+                    input.select();
+                    document.execCommand('copy');
+                    showToast('Gist ID copied!', 'success');
+                });
+            } else {
+                input.select();
+                document.execCommand('copy');
+                showToast('Gist ID copied!', 'success');
+            }
         }
 
         async function saveSyncSettings(event) {
             event.preventDefault();
             const token = document.getElementById('sync-token-input').value.trim();
             const gistId = document.getElementById('sync-gist-id-input').value.trim();
+            const saveBtn = document.getElementById('save-sync-btn');
+
             if (!token) return;
 
-            const btn = document.getElementById('save-sync-btn');
-            btn.disabled = true;
-            btn.textContent = 'Connecting...';
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Connecting...';
+            updateSyncUI('syncing');
 
             try {
-                if (gistId) {
-                    // Existing Gist provided (e.g. connecting phone to computer's Gist)
-                    syncConfig.token = token;
-                    syncConfig.gistId = gistId;
-                    saveSyncConfigToStorage();
-                    await pullFromGist(true);
-                    closeSyncModal();
-                } else {
-                    // Create a brand new private Gist with current inventory
+                if (!gistId) {
+                    // Create a brand new private Gist with the user's current inventory
                     const payload = {
-                        app: 'DailyStock Personal Inventory',
-                        updatedAt: Date.now(),
-                        categories: categories,
-                        items: products
+                        description: 'DailyStock Personal Inventory Sync Data',
+                        public: false,
+                        files: {
+                            [GIST_FILENAME]: {
+                                content: JSON.stringify({
+                                    updatedAt: Date.now(),
+                                    categories: categories,
+                                    items: products
+                                }, null, 2)
+                            }
+                        }
                     };
 
                     const res = await fetch('https://api.github.com/gists', {
                         method: 'POST',
                         headers: {
-                            'Authorization': `token ${token}`,
+                            'Authorization': `Bearer ${token}`,
                             'Accept': 'application/vnd.github+json',
                             'Content-Type': 'application/json'
                         },
-                        body: JSON.stringify({
-                            description: 'DailyStock Home & Office Inventory Cloud Sync',
-                            public: false,
-                            files: {
-                                [GIST_FILENAME]: {
-                                    content: JSON.stringify(payload, null, 2)
-                                }
-                            }
-                        })
+                        body: JSON.stringify(payload)
                     });
 
                     if (!res.ok) {
-                        throw new Error('Invalid GitHub token or missing gist permission.');
+                        throw new Error(`GitHub API error (${res.status}). Check that your token has the "gist" permission.`);
                     }
 
                     const data = await res.json();
-                    syncConfig.token = token;
-                    syncConfig.gistId = data.id;
-                    syncConfig.lastSyncedAt = Date.now();
+                    syncConfig = {
+                        token: token,
+                        gistId: data.id,
+                        lastSyncedAt: Date.now()
+                    };
                     saveSyncConfigToStorage();
                     document.getElementById('sync-gist-id-input').value = data.id;
                     updateSyncUI('idle');
                     openSyncModal();
-                    showToast('Private Gist created! Copy the Gist ID to link your phone.', 'success');
+                    showToast('Cloud Sync connected! Copy the Gist ID to link your phone.', 'success');
+                } else {
+                    // Connect to an existing Gist ID and pull its data
+                    syncConfig = {
+                        token: token,
+                        gistId: gistId,
+                        lastSyncedAt: null
+                    };
+                    saveSyncConfigToStorage();
+                    const pulled = await pullFromGist(true);
+                    if (pulled) {
+                        closeSyncModal();
+                    }
                 }
             } catch (err) {
                 console.error(err);
                 updateSyncUI('error');
-                showToast(err.message || 'Failed to connect to GitHub Gist.', 'error');
+                showToast(err.message || 'Could not connect to GitHub Gist.', 'error');
             } finally {
-                btn.disabled = false;
-                btn.textContent = 'Connect & Sync';
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Connect & Sync';
             }
         }
 
@@ -873,47 +961,48 @@
             localStorage.removeItem(SYNC_CONFIG_KEY);
             updateSyncUI('idle');
             closeSyncModal();
-            showToast('Cloud sync disconnected (local data kept).', 'info');
+            showToast('Cloud Sync disconnected from this device.', 'info');
         }
 
         function schedulePushToGist() {
-            clearTimeout(syncDebounceTimer);
+            if (syncDebounceTimer) clearTimeout(syncDebounceTimer);
             updateSyncUI('syncing');
             syncDebounceTimer = setTimeout(() => {
                 pushToGist();
-            }, 600);
+            }, 800);
         }
 
         async function pushToGist() {
-            if (!syncConfig.token || !syncConfig.gistId) return;
+            if (!syncConfig.token || !syncConfig.gistId || isSyncing) return;
             isSyncing = true;
             updateSyncUI('syncing');
 
             try {
                 const payload = {
-                    app: 'DailyStock Personal Inventory',
-                    updatedAt: Date.now(),
-                    categories: categories,
-                    items: products
+                    files: {
+                        [GIST_FILENAME]: {
+                            content: JSON.stringify({
+                                updatedAt: Date.now(),
+                                categories: categories,
+                                items: products
+                            }, null, 2)
+                        }
+                    }
                 };
 
-                const res = await fetch(`https://api.github.com/gists/${syncConfig.gistId}`, {
+                const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(syncConfig.gistId)}`, {
                     method: 'PATCH',
                     headers: {
-                        'Authorization': `token ${syncConfig.token}`,
+                        'Authorization': `Bearer ${syncConfig.token}`,
                         'Accept': 'application/vnd.github+json',
                         'Content-Type': 'application/json'
                     },
-                    body: JSON.stringify({
-                        files: {
-                            [GIST_FILENAME]: {
-                                content: JSON.stringify(payload, null, 2)
-                            }
-                        }
-                    })
+                    body: JSON.stringify(payload)
                 });
 
-                if (!res.ok) throw new Error('Cloud push failed');
+                if (!res.ok) {
+                    throw new Error(`Sync push failed (${res.status})`);
+                }
 
                 syncConfig.lastSyncedAt = Date.now();
                 saveSyncConfigToStorage();
@@ -921,99 +1010,132 @@
             } catch (err) {
                 console.error('Push to Gist failed:', err);
                 updateSyncUI('error');
+                showToast('Cloud sync failed to upload changes. Check your connection/token.', 'error');
             } finally {
                 isSyncing = false;
             }
         }
 
-        async function pullFromGist(notifyUser = false) {
-            if (!syncConfig.token || !syncConfig.gistId || isSyncing) return;
-            isSyncing = true;
+        async function pullFromGist(manualTrigger = false) {
+            if (!syncConfig.token || !syncConfig.gistId) return false;
             updateSyncUI('syncing');
 
             try {
-                const res = await fetch(`https://api.github.com/gists/${syncConfig.gistId}?t=${Date.now()}`, {
+                const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(syncConfig.gistId)}?t=${Date.now()}`, {
+                    method: 'GET',
                     headers: {
-                        'Authorization': `token ${syncConfig.token}`,
+                        'Authorization': `Bearer ${syncConfig.token}`,
                         'Accept': 'application/vnd.github+json'
                     }
                 });
 
-                if (!res.ok) throw new Error('Could not fetch Gist data');
+                if (!res.ok) {
+                    throw new Error(`Could not fetch Gist (${res.status}). Check your Token & Gist ID.`);
+                }
 
-                const gist = await res.json();
-                const fileObj = gist.files && gist.files[GIST_FILENAME];
-                if (fileObj && fileObj.content) {
-                    const parsed = JSON.parse(fileObj.content);
-                    if (Array.isArray(parsed.categories) && parsed.categories.length > 0) {
-                        categories = parsed.categories;
-                    }
-                    if (Array.isArray(parsed.items)) {
-                        products = parsed.items;
-                    }
-                    saveToStorage(true);
-                    renderAll();
+                const data = await res.json();
+                const fileObj = data.files && data.files[GIST_FILENAME];
+
+                if (!fileObj || !fileObj.content) {
+                    // Gist exists but doesn't have the file yet — push current local inventory up
+                    await pushToGist();
+                    return true;
+                }
+
+                const parsed = JSON.parse(fileObj.content);
+                if (Array.isArray(parsed.categories) && parsed.categories.length > 0) {
+                    categories = parsed.categories;
+                }
+                if (Array.isArray(parsed.items)) {
+                    products = parsed.items;
                 }
 
                 syncConfig.lastSyncedAt = Date.now();
                 saveSyncConfigToStorage();
+                saveToStorage(true); // Save locally without re-triggering a push
+                renderAll();
                 updateSyncUI('idle');
-                if (notifyUser) {
-                    showToast('Synced latest inventory from cloud!', 'success');
+
+                if (manualTrigger) {
+                    showToast(`Synced ${products.length} products from cloud!`, 'success');
                 }
+                return true;
             } catch (err) {
                 console.error('Pull from Gist failed:', err);
                 updateSyncUI('error');
-                if (notifyUser) {
-                    showToast('Sync failed. Check your Token & Gist ID.', 'error');
+                if (manualTrigger) {
+                    showToast(err.message || 'Failed to pull from GitHub Gist.', 'error');
                 }
-            } finally {
-                isSyncing = false;
+                return false;
             }
         }
 
-        // Main Render Orchestrator
+        // ==========================================
+        // Rendering Functions
+        // ==========================================
         function renderAll() {
+            renderSampleBanner();
             renderKPIs();
             renderCategoryPills();
-            updateSampleBanner();
             renderProductGrids();
             lucide.createIcons();
         }
 
-        // Render Dynamic Top KPI Summary Boxes: Restock Needed per Category
+        function renderSampleBanner() {
+            const hasSamples = products.some(p => p.isSample);
+            const banner = document.getElementById('sample-data-banner');
+            if (hasSamples) {
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        // Render Top KPI Cards (Restock Needed Count per Category)
         function renderKPIs() {
-            const container = document.getElementById('kpi-cards-grid');
-            if (!container) return;
+            const grid = document.getElementById('kpi-cards-grid');
+            if (!grid) return;
 
-            container.innerHTML = categories.map(cat => {
-                const count = products.filter(item => {
-                    const total = (Number(item.homeQty) || 0) + (Number(item.officeQty) || 0);
-                    return item.category === cat && total <= 1 && !item.lowerPriority;
-                }).length;
-
+            grid.innerHTML = categories.map(cat => {
                 const meta = getCategoryMeta(cat);
-                const isSelected = filters.category === cat && filters.restockOnly;
-                const countClass = count > 0
-                    ? 'text-2xl sm:text-3xl font-extrabold text-rose-600'
-                    : 'text-2xl sm:text-3xl font-extrabold text-slate-900';
+                const catActiveItems = products.filter(p => !p.lowerPriority && p.category === cat);
+                const restockCount = catActiveItems.filter(p => ((Number(p.homeQty) || 0) + (Number(p.officeQty) || 0)) <= 1).length;
+                const totalItemsCount = catActiveItems.length;
+                const isSelected = filters.category === cat;
+
+                const activeBorder = isSelected
+                    ? 'border-indigo-500 ring-2 ring-indigo-500/20'
+                    : (restockCount > 0 ? 'border-rose-200 hover:border-rose-300' : 'border-slate-200 hover:border-slate-300');
 
                 return `
-                    <div onclick="filterCategoryRestock('${escapeAttr(cat)}')" class="cursor-pointer bg-white p-4 sm:p-5 rounded-2xl border ${isSelected ? 'border-rose-500 ring-2 ring-rose-200' : 'border-slate-200'} shadow-sm hover:border-rose-400 transition relative overflow-hidden group">
+                    <button type="button" onclick="handleKPICardClick('${escapeAttr(cat)}', ${restockCount})" class="text-left bg-white p-4 rounded-2xl border shadow-xs transition-all group ${activeBorder}">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs sm:text-sm font-semibold text-slate-700 truncate">${escapeHTML(cat)}</span>
-                            <div class="w-9 h-9 rounded-xl ${meta.iconBg} ${meta.iconColor} flex items-center justify-center shrink-0 group-hover:scale-105 transition">
-                                ${meta.customSvg ? meta.customSvg : `<i data-lucide="${meta.icon}" class="w-5 h-5"></i>`}
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 truncate">${escapeHTML(cat)}</span>
+                            <div class="w-8 h-8 rounded-xl ${meta.iconBg} ${meta.iconColor} flex items-center justify-center shrink-0">
+                                ${meta.customSvg ? meta.customSvg : `<i data-lucide="${meta.icon}" class="w-4 h-4"></i>`}
                             </div>
                         </div>
-                        <div class="flex items-baseline gap-2 mt-2">
-                            <p class="${countClass}">${count}</p>
-                            <span class="text-xs font-semibold text-rose-600">restock needed</span>
+                        <div class="mt-2.5 flex items-baseline gap-2">
+                            <span class="text-2xl sm:text-3xl font-extrabold tracking-tight ${restockCount > 0 ? 'text-rose-600' : 'text-slate-900'}">${restockCount}</span>
+                            <span class="text-xs font-medium ${restockCount > 0 ? 'text-rose-600' : 'text-slate-400'}">to restock</span>
                         </div>
-                        <p class="text-[11px] sm:text-xs text-slate-500 mt-1">Stock ≤ 1 & active</p>
-                    </div>
+                        <p class="text-[11px] text-slate-400 mt-1 flex items-center justify-between">
+                            <span>${totalItemsCount} active item${totalItemsCount === 1 ? '' : 's'}</span>
+                            <span class="text-indigo-600 font-semibold opacity-0 group-hover:opacity-100 transition">${restockCount > 0 ? 'View restock →' : 'Filter →'}</span>
+                        </p>
+                    </button>
                 `;
             }).join('');
+        }
+
+        function handleKPICardClick(category, restockCount) {
+            if (restockCount > 0) {
+                filterCategoryRestock(category);
+            } else {
+                filters.restockOnly = false;
+                updateRestockFilterButtonUI();
+                setCategoryFilter(filters.category === category ? 'All' : category);
+            }
         }
 
         // Render Dynamic Category Filter Pills
@@ -1021,103 +1143,78 @@
             const container = document.getElementById('category-pills');
             if (!container) return;
 
-            const allActive = filters.category === 'All';
-            let html = `
-                <button type="button" onclick="setCategoryFilter('All')" class="px-3.5 py-1.5 rounded-xl text-xs transition ${allActive ? 'font-semibold bg-slate-900 text-white' : 'font-medium bg-slate-100 text-slate-700 hover:bg-slate-200'}">
-                    All Categories
-                </button>
-            `;
-
-            html += categories.map(cat => {
+            const allCategories = ['All', ...categories];
+            container.innerHTML = allCategories.map(cat => {
                 const isActive = filters.category === cat;
-                const meta = getCategoryMeta(cat);
+                const activeClasses = isActive
+                    ? 'bg-slate-900 text-white shadow-xs'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900';
+
                 return `
-                    <button type="button" onclick="setCategoryFilter('${escapeAttr(cat)}')" class="px-3.5 py-1.5 rounded-xl text-xs transition inline-flex items-center gap-1.5 ${isActive ? 'font-semibold bg-slate-900 text-white' : 'font-medium bg-slate-100 text-slate-700 hover:bg-slate-200'}">
-                        ${meta.customSvg ? meta.customSvg : `<i data-lucide="${meta.icon}" class="w-3.5 h-3.5 ${isActive ? 'text-white' : meta.iconColor}"></i>`}
-                        <span>${escapeHTML(cat)}</span>
+                    <button type="button" onclick="setCategoryFilter('${escapeAttr(cat)}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${activeClasses}">
+                        ${escapeHTML(cat)}
                     </button>
                 `;
             }).join('');
-
-            html += `
-                <button type="button" onclick="openCategoriesModal()" title="Add or edit categories" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-indigo-600 hover:bg-indigo-50 border border-dashed border-indigo-200 transition inline-flex items-center gap-1">
-                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                    <span>Edit</span>
-                </button>
-            `;
-
-            container.innerHTML = html;
         }
 
-        // Show/Hide Sample Data Banner
-        function updateSampleBanner() {
-            const hasSample = products.some(p => p.isSample);
-            const banner = document.getElementById('sample-data-banner');
-            if (hasSample) {
-                banner.classList.remove('hidden');
-            } else {
-                banner.classList.add('hidden');
-            }
-        }
-
-        // Filter & Sort Products, then Render Active & Lower Priority Grids
+        // Render Active & Lower-Priority Product Grids
         function renderProductGrids() {
-            const query = filters.search.trim().toLowerCase();
+            const activeGrid = document.getElementById('active-grid');
+            const lowerGrid = document.getElementById('lower-priority-grid');
+            const lowerSection = document.getElementById('lower-priority-section');
+            const emptyState = document.getElementById('empty-state');
 
-            // Apply search, category, location, and restock filters
-            const filtered = products.filter(item => {
-                const total = (item.homeQty || 0) + (item.officeQty || 0);
+            const searchLower = filters.search.trim().toLowerCase();
 
-                // Category filter
+            // Filter helper
+            const matchesFilters = (item) => {
+                const homeQty = Number(item.homeQty) || 0;
+                const officeQty = Number(item.officeQty) || 0;
+                const totalQty = homeQty + officeQty;
+
+                if (searchLower) {
+                    const hay = `${item.name} ${item.category} ${item.notes || ''}`.toLowerCase();
+                    if (!hay.includes(searchLower)) return false;
+                }
+
                 if (filters.category !== 'All' && item.category !== filters.category) {
                     return false;
                 }
 
-                // Location filter
-                if (filters.location === 'home' && (item.homeQty || 0) <= 0) {
+                if (filters.location === 'home' && homeQty <= 0) {
                     return false;
                 }
-                if (filters.location === 'office' && (item.officeQty || 0) <= 0) {
-                    return false;
-                }
-
-                // High Priority Restock filter
-                if (filters.restockOnly && !(total <= 1 && !item.lowerPriority)) {
+                if (filters.location === 'office' && officeQty <= 0) {
                     return false;
                 }
 
-                // Search query filter
-                if (query) {
-                    const matchName = item.name.toLowerCase().includes(query);
-                    const matchNotes = (item.notes || '').toLowerCase().includes(query);
-                    const matchCat = item.category.toLowerCase().includes(query);
-                    if (!matchName && !matchNotes && !matchCat) return false;
+                if (filters.restockOnly) {
+                    if (item.lowerPriority || totalQty > 1) return false;
                 }
 
                 return true;
-            });
+            };
 
-            // Split into Active Priority vs Lower Priority ("Not Restocking")
+            const filtered = products.filter(matchesFilters);
+
+            // Split into Active vs Lower Priority
             const activeItems = filtered.filter(p => !p.lowerPriority);
             const lowerItems = filtered.filter(p => p.lowerPriority);
 
-            // Sort Active Items: High priority restock (total <= 1) FIRST, then lowest stock, then alphabetical
+            // Sort Active Items: High Priority Restock (total <= 1) first, then lowest stock first, then category order
             activeItems.sort((a, b) => {
-                const totA = (a.homeQty || 0) + (a.officeQty || 0);
-                const totB = (b.homeQty || 0) + (b.officeQty || 0);
-
-                const isUrgentA = totA <= 1 ? 0 : 1;
-                const isUrgentB = totB <= 1 ? 0 : 1;
-                if (isUrgentA !== isUrgentB) return isUrgentA - isUrgentB;
-
+                const totA = (Number(a.homeQty) || 0) + (Number(a.officeQty) || 0);
+                const totB = (Number(b.homeQty) || 0) + (Number(b.officeQty) || 0);
+                const restockA = totA <= 1 ? 0 : 1;
+                const restockB = totB <= 1 ? 0 : 1;
+                if (restockA !== restockB) return restockA - restockB;
                 if (totA !== totB) return totA - totB;
-                return a.name.localeCompare(b.name);
+                return (b.updatedAt || 0) - (a.updatedAt || 0);
             });
 
-            // Render Active Grid
-            const activeGrid = document.getElementById('active-grid');
-            const emptyState = document.getElementById('empty-state');
             document.getElementById('active-count-badge').textContent = activeItems.length;
+            document.getElementById('lower-count-badge').textContent = lowerItems.length;
 
             if (activeItems.length === 0) {
                 activeGrid.innerHTML = '';
@@ -1127,22 +1224,12 @@
                 activeGrid.innerHTML = activeItems.map(item => createProductCardHTML(item)).join('');
             }
 
-            // Render Lower Priority Section
-            const lowerSection = document.getElementById('lower-priority-section');
-            const lowerGrid = document.getElementById('lower-priority-grid');
-            document.getElementById('lower-count-badge').textContent = lowerItems.length;
-
             if (lowerItems.length === 0) {
                 lowerSection.classList.add('hidden');
                 lowerGrid.innerHTML = '';
             } else {
                 lowerSection.classList.remove('hidden');
                 lowerGrid.innerHTML = lowerItems.map(item => createProductCardHTML(item)).join('');
-                if (lowerPriorityCollapsed) {
-                    lowerGrid.classList.add('hidden');
-                } else {
-                    lowerGrid.classList.remove('hidden');
-                }
             }
         }
 
@@ -1151,18 +1238,15 @@
             const homeQty = Number(item.homeQty) || 0;
             const officeQty = Number(item.officeQty) || 0;
             const totalQty = homeQty + officeQty;
-            const isHighPriorityRestock = totalQty <= 1 && !item.lowerPriority;
             const isLowered = Boolean(item.lowerPriority);
-
+            const isHighPriorityRestock = !isLowered && totalQty <= 1;
             const meta = getCategoryMeta(item.category);
 
-            // Row container visual state
-            let cardClasses = 'bg-white border-slate-200 shadow-xs hover:shadow-sm';
-            if (isHighPriorityRestock) {
-                cardClasses = 'bg-rose-50/60 border-2 border-rose-500 shadow-sm high-priority-card';
-            } else if (isLowered) {
-                cardClasses = 'bg-slate-100/80 border-slate-200 opacity-80 hover:opacity-100';
-            }
+            const cardClasses = isHighPriorityRestock
+                ? 'bg-rose-50/70 border-rose-300 high-priority-card'
+                : (isLowered
+                    ? 'bg-slate-50/80 border-slate-200/80 opacity-80'
+                    : 'bg-white border-slate-200 hover:border-slate-300 shadow-2xs');
 
             return `
                 <article class="rounded-xl border px-3.5 py-2.5 sm:px-4 sm:py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-4 transition-all duration-200 ${cardClasses}">
@@ -1490,7 +1574,6 @@
             lucide.createIcons();
         }
 
-        // Reorder category via Up/Down buttons
         function moveCategory(index, direction) {
             const targetIndex = index + direction;
             if (targetIndex < 0 || targetIndex >= categories.length) return;
@@ -1503,7 +1586,6 @@
             renderAll();
         }
 
-        // Drag-and-Drop Reordering Handlers for Categories
         function handleCategoryDragStart(event, index) {
             draggedCategoryIndex = index;
             event.dataTransfer.effectAllowed = 'move';
@@ -1593,7 +1675,6 @@
 
             categories[index] = newName;
 
-            // Update all products assigned to the renamed category
             products.forEach(p => {
                 if (p.category === oldName) {
                     p.category = newName;
@@ -1777,13 +1858,23 @@
             }
         }
 
-        // Backup Menu & JSON Export / Import
+        // Backup Menu, Mobile Hamburger Menu & JSON Export / Import
         function toggleBackupMenu() {
             document.getElementById('backup-menu').classList.toggle('hidden');
         }
 
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu-dropdown').classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            const dropdown = document.getElementById('mobile-menu-dropdown');
+            if (dropdown) dropdown.classList.add('hidden');
+        }
+
         function exportDataJSON() {
-            document.getElementById('backup-menu').classList.add('hidden');
+            const backupMenu = document.getElementById('backup-menu');
+            if (backupMenu) backupMenu.classList.add('hidden');
             const payload = {
                 app: 'DailyStock Personal Inventory',
                 exportedAt: new Date().toISOString(),
@@ -1802,7 +1893,8 @@
         }
 
         function triggerImportJSON() {
-            document.getElementById('backup-menu').classList.add('hidden');
+            const backupMenu = document.getElementById('backup-menu');
+            if (backupMenu) backupMenu.classList.add('hidden');
             document.getElementById('import-json-input').click();
         }
 
@@ -1841,8 +1933,14 @@
             document.addEventListener('click', function (e) {
                 const wrapper = document.getElementById('backup-dropdown-wrapper');
                 const menu = document.getElementById('backup-menu');
-                if (wrapper && !wrapper.contains(e.target)) {
+                if (wrapper && menu && !wrapper.contains(e.target)) {
                     menu.classList.add('hidden');
+                }
+
+                const mobileWrapper = document.getElementById('mobile-menu-wrapper');
+                const mobileDropdown = document.getElementById('mobile-menu-dropdown');
+                if (mobileWrapper && mobileDropdown && !mobileWrapper.contains(e.target)) {
+                    mobileDropdown.classList.add('hidden');
                 }
             });
 
@@ -1852,7 +1950,9 @@
                     closeConfirmModal();
                     closeCategoriesModal();
                     closeSyncModal();
-                    document.getElementById('backup-menu').classList.add('hidden');
+                    closeMobileMenu();
+                    const backupMenu = document.getElementById('backup-menu');
+                    if (backupMenu) backupMenu.classList.add('hidden');
                 }
             });
 
