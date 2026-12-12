@@ -43,7 +43,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen w-full max-w-full overflow-x-hidden flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
 
     <!-- Top Navigation Bar -->
     <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
@@ -63,23 +63,23 @@
             </div>
 
             <!-- Header Actions -->
-            <div class="flex items-center gap-2 sm:gap-3">
+            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
                 <!-- Cloud Sync Button -->
-                <button onclick="openSyncModal()" type="button" id="header-sync-btn" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                <button onclick="openSyncModal()" type="button" id="header-sync-btn" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
                     <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
                     <i data-lucide="cloud" class="w-4 h-4 text-slate-500"></i>
                     <span class="hidden sm:inline" id="header-sync-label">Sync</span>
                 </button>
 
                 <!-- Manage Categories Button -->
-                <button onclick="openCategoriesModal()" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                <button onclick="openCategoriesModal()" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
                     <i data-lucide="tags" class="w-4 h-4 text-slate-500"></i>
                     <span class="hidden sm:inline">Categories</span>
                 </button>
 
                 <!-- Local Backup Dropdown -->
                 <div class="relative" id="backup-dropdown-wrapper">
-                    <button id="backup-btn" type="button" onclick="toggleBackupMenu()" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                    <button id="backup-btn" type="button" onclick="toggleBackupMenu()" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
                         <i data-lucide="hard-drive-download" class="w-4 h-4 text-slate-500"></i>
                         <span class="hidden md:inline">Backup</span>
                         <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
@@ -102,16 +102,17 @@
                 </div>
 
                 <!-- Add Product Button -->
-                <button onclick="openProductModal()" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition">
+                <button onclick="openProductModal()" type="button" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition">
                     <i data-lucide="plus" class="w-4 h-4"></i>
-                    <span>Add Product</span>
+                    <span class="hidden xs:inline sm:inline">Add</span>
+                    <span class="hidden sm:inline">Product</span>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- Main Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <main class="flex-1 max-w-7xl w-full overflow-x-hidden mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5 sm:space-y-6">
 
         <!-- Sample Data Info Banner -->
         <div id="sample-data-banner" class="hidden bg-indigo-50/90 border border-indigo-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -1200,17 +1201,17 @@
                     </div>
 
                     <!-- Right: Unified Stock Control Bar (Total + Home + Office) & Action Icons -->
-                    <div class="flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-2.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 ${isHighPriorityRestock ? 'border-rose-200/70' : 'border-slate-100'}">
+                    <div class="flex items-center justify-between lg:justify-end gap-1.5 sm:gap-2.5 w-full lg:w-auto min-w-0 pt-2 lg:pt-0 border-t lg:border-t-0 ${isHighPriorityRestock ? 'border-rose-200/70' : 'border-slate-100'}">
                         <!-- Unified Stock Bar -->
-                        <div class="inline-flex items-center bg-slate-50/90 border border-slate-200/90 rounded-xl p-1 divide-x divide-slate-200/80 shadow-2xs">
+                        <div class="inline-flex items-center bg-slate-50/90 border border-slate-200/90 rounded-xl p-0.5 sm:p-1 divide-x divide-slate-200/80 shadow-2xs shrink-0">
                             <!-- Total Counter -->
-                            <div class="px-2.5 py-0.5 flex items-center gap-1.5 ${isHighPriorityRestock ? 'text-rose-700' : 'text-slate-700'}">
-                                <span class="text-[10px] font-bold uppercase tracking-wider opacity-70">Total</span>
-                                <span class="text-xs font-extrabold tabular-nums min-w-[1.1rem] text-center ${isHighPriorityRestock ? 'text-rose-600' : 'text-slate-900'}">${totalQty}</span>
+                            <div class="px-1.5 sm:px-2.5 py-0.5 flex items-center gap-1 sm:gap-1.5 ${isHighPriorityRestock ? 'text-rose-700' : 'text-slate-700'}">
+                                <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider opacity-70">Tot</span>
+                                <span class="text-xs font-extrabold tabular-nums min-w-[1rem] text-center ${isHighPriorityRestock ? 'text-rose-600' : 'text-slate-900'}">${totalQty}</span>
                             </div>
 
                             <!-- HOME STEPPER -->
-                            <div class="pl-2.5 pr-2 py-0.5 flex items-center gap-1.5">
+                            <div class="pl-1.5 pr-1 sm:pl-2.5 sm:pr-2 py-0.5 flex items-center gap-1 sm:gap-1.5">
                                 <span class="text-[11px] font-semibold flex items-center gap-1 ${homeQty > 0 ? 'text-sky-700' : 'text-slate-400'}">
                                     <i data-lucide="home" class="w-3 h-3"></i>
                                     <span class="hidden sm:inline">Home</span>
@@ -1219,7 +1220,7 @@
                                     <button type="button" onclick="adjustLocationQty('${item.id}', 'home', -1)" ${homeQty <= 0 ? 'disabled' : ''} class="w-5 h-5 rounded-md text-slate-600 text-xs font-bold flex items-center justify-center hover:bg-slate-100 disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition">
                                         −
                                     </button>
-                                    <span class="w-5 text-center text-xs font-extrabold tabular-nums ${homeQty > 0 ? 'text-sky-900' : 'text-slate-400'}">${homeQty}</span>
+                                    <span class="w-4 sm:w-5 text-center text-xs font-extrabold tabular-nums ${homeQty > 0 ? 'text-sky-900' : 'text-slate-400'}">${homeQty}</span>
                                     <button type="button" onclick="adjustLocationQty('${item.id}', 'home', 1)" class="w-5 h-5 rounded-md text-sky-700 text-xs font-bold flex items-center justify-center hover:bg-sky-50 active:scale-95 transition">
                                         +
                                     </button>
@@ -1227,7 +1228,7 @@
                             </div>
 
                             <!-- OFFICE STEPPER -->
-                            <div class="pl-2.5 pr-1.5 py-0.5 flex items-center gap-1.5">
+                            <div class="pl-1.5 pr-1 sm:pl-2.5 sm:pr-1.5 py-0.5 flex items-center gap-1 sm:gap-1.5">
                                 <span class="text-[11px] font-semibold flex items-center gap-1 ${officeQty > 0 ? 'text-violet-700' : 'text-slate-400'}">
                                     <i data-lucide="briefcase" class="w-3 h-3"></i>
                                     <span class="hidden sm:inline">Office</span>
@@ -1236,7 +1237,7 @@
                                     <button type="button" onclick="adjustLocationQty('${item.id}', 'office', -1)" ${officeQty <= 0 ? 'disabled' : ''} class="w-5 h-5 rounded-md text-slate-600 text-xs font-bold flex items-center justify-center hover:bg-slate-100 disabled:opacity-35 disabled:pointer-events-none active:scale-95 transition">
                                         −
                                     </button>
-                                    <span class="w-5 text-center text-xs font-extrabold tabular-nums ${officeQty > 0 ? 'text-violet-900' : 'text-slate-400'}">${officeQty}</span>
+                                    <span class="w-4 sm:w-5 text-center text-xs font-extrabold tabular-nums ${officeQty > 0 ? 'text-violet-900' : 'text-slate-400'}">${officeQty}</span>
                                     <button type="button" onclick="adjustLocationQty('${item.id}', 'office', 1)" class="w-5 h-5 rounded-md text-violet-700 text-xs font-bold flex items-center justify-center hover:bg-violet-50 active:scale-95 transition">
                                         +
                                     </button>
@@ -1245,7 +1246,7 @@
                         </div>
 
                         <!-- Compact Action Icons (Priority Toggle, Edit, Delete) -->
-                        <div class="flex items-center gap-0.5 pl-1 border-l border-slate-200/80">
+                        <div class="flex items-center gap-0 sm:gap-0.5 pl-1 border-l border-slate-200/80 shrink-0">
                             ${!isLowered ? `
                                 <button type="button" onclick="togglePriority('${item.id}')" title="Lower priority (Won't rebuy)" class="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 transition">
                                     <i data-lucide="arrow-down-circle" class="w-4 h-4"></i>
